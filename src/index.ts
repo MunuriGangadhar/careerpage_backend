@@ -10,6 +10,7 @@ import authRoutes from './routes/auth.routes';
 import companyRoutes from './routes/company.routes';
 import jobRoutes from './routes/job.routes';
 import uploadRoutes from './routes/upload.routes';
+import applicationRoutes from './routes/application.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { notFound } from './middleware/notFound.middleware';
 
@@ -47,10 +48,11 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/companies', companyRoutes);
-app.use('/api/jobs', jobRoutes);
-app.use('/api/upload', uploadRoutes);
+app.use('/api/auth',         authRoutes);
+app.use('/api/companies',    companyRoutes);
+app.use('/api/jobs',         jobRoutes);
+app.use('/api/upload',       uploadRoutes);
+app.use('/api/applications', applicationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
